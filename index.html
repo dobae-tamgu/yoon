@@ -345,6 +345,16 @@
   .q-now span{display:block; font-size:14px; color:#D8D5CA;} .q-now strong{font-family:'Gowun Batang',serif; font-size:25px;} .q-now em{font-style:normal; font-weight:700; font-size:15px; margin-left:8px; background:#F4EFE4; color:var(--ink); padding:3px 8px; border-radius:var(--radius); white-space:nowrap;}
   @media (max-width:820px){ .q-now{display:block;} }
   .q-out .note{margin:10px 0 16px; font-size:14px; line-height:1.65; color:#D8D5CA;}
+  .q-keep{margin-top:22px; padding-top:18px; border-top:1px solid rgba(244,239,228,.25);}
+  .q-keep p{margin:0; font-size:14.5px; line-height:1.6; color:#D8D5CA;}
+  .q-keep div{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .q-keep .btn{padding-left:8px; padding-right:8px;}
+  .nc{width:min(440px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:16px; border:0; border-radius:var(--radius); background:var(--paper); color:var(--ink); overflow:auto;}
+  .nc::backdrop{background:rgba(20,20,18,.72);}
+  .nc img{display:block; width:100%; height:auto; border-radius:var(--radius);}
+  .nc div{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;}
+  .nc .btn{display:block; width:100%; padding:12px 8px; text-align:center; font-family:inherit; font-size:15px; cursor:pointer; color:var(--ink); background:none; border:1px solid var(--ink); border-radius:var(--radius);}
+  .nc .btn[hidden]{display:none;} .nc .x{grid-column:1/-1; background:var(--slate); border-color:var(--slate); color:#F4EFE4;}
   .q-in{display:block; margin:0 0 12px; font-size:14.5px; font-weight:600;}
   .q-in input{display:block; width:100%; margin-top:5px; padding:11px 12px; min-height:46px; font:inherit; font-size:16px; font-weight:400; color:var(--ink); background:#F4EFE4; border:1px solid #F4EFE4; border-radius:var(--radius);}
   .q-in input::placeholder{color:#6B665B;}
@@ -504,9 +514,17 @@
         <a class="btn btn-primary" id="qm" href="sms:010-7646-9432">이 내용으로 방문 상담 신청</a>
         <button class="btn btn-ghost" type="button" id="qc">내용 복사하기</button>
         <a class="btn btn-ghost" href="tel:010-7646-9432">전화하기 010-7646-9432</a>
+        <div class="q-keep">
+          <p>아직 결정 전이신가요? 연락처만 저장해 두셔도 됩니다.</p>
+          <div><a class="btn btn-ghost" href="dobae-tamgu.vcf" download="도배탐구생활.vcf">연락처 저장</a><button class="btn btn-ghost" type="button" id="ncb">명함 보기</button></div>
+        </div>
       </div>
     </form>
   </div>
+  <dialog class="nc" id="nc" aria-label="도배탐구생활 명함">
+    <img src="images/namecard.png" width="1184" height="1368" loading="lazy" alt="도배탐구생활 최지혁 명함. 전화 010-7646-9432, 구미 및 인근, 인스타그램 @dobae_tamgu. 견적 낸 사람이 시공하고, AS까지 책임집니다">
+    <div><a class="btn" href="images/namecard.png" download="도배탐구생활 명함.png">이미지 저장</a><button class="btn" type="button" id="ncs">가족에게 공유</button><button class="btn x" type="button" id="ncx">닫기</button></div>
+  </dialog>
 </section>
 
 <div class="seam"><span></span></div>
@@ -839,6 +857,17 @@
   };
   f.addEventListener('input',calc); f.addEventListener('submit',e=>e.preventDefault());
   $('qc').addEventListener('click',async()=>{const b=$('qc'); try{await navigator.clipboard.writeText(msg); b.textContent='복사했습니다'}catch{b.textContent='복사하지 못했습니다'} setTimeout(()=>b.textContent='내용 복사하기',1800)});
+  const nc=$('nc');
+  $('ncb').addEventListener('click',()=>nc.showModal()); $('ncx').addEventListener('click',()=>nc.close());
+  nc.addEventListener('click',e=>{if(e.target===nc) nc.close()});
+  if(!navigator.share){ $('ncs').hidden=true; $('ncs').previousElementSibling.style.gridColumn='1/-1'; }
+  $('ncs').addEventListener('click',async()=>{
+    const o={title:'도배탐구생활',text:'도배탐구생활 최지혁 010-7646-9432',url:'https://dobae-tamgu.github.io/yoon/'};
+    try{
+      const i=new File([await (await fetch('images/namecard.png')).blob()],'namecard.png',{type:'image/png'}), w={files:[i],text:o.text+' '+o.url};
+      await navigator.share(navigator.canShare&&navigator.canShare(w)?w:o);
+    }catch{}
+  });
   calc();
 }
 </script>
