@@ -238,19 +238,42 @@
   .case-spec span:nth-child(odd){color:var(--ink-soft);}
   .case-spec span:nth-child(even){color:var(--ink); font-weight:600;}
 
-  /* step comparison */
-  .step-set{margin-bottom:36px;}
-  .step-set h3{font-size:18px; margin-bottom:12px;}
-  .steps{display:grid; gap:4px;}
-  .three .steps{grid-template-columns:repeat(3,1fr);}
-  .four .steps{grid-template-columns:repeat(4,1fr);}
-  .two .steps{grid-template-columns:repeat(2,1fr);}
-  .step-pair{display:grid; grid-template-columns:2fr 1fr; gap:28px;}
-  .step-pair .step-set{margin-bottom:0;}
-  .steps figure{margin:0;}
-  .steps img{width:100%;}
-  .steps figcaption{padding:8px 0 0; font-size:14px; color:var(--ink-soft);}
-  .steps figure:last-child figcaption{color:var(--ink); font-weight:700;}
+  /* site process viewer */
+  .pv-sites{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:32px;}
+  .pv-sites button{font:inherit; text-align:left; color:var(--ink); background:none; border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; cursor:pointer; min-height:44px;}
+  .pv-sites b{display:block; font-family:'Gowun Batang',serif; font-size:17px; line-height:1.4;}
+  .pv-sites span{font-size:13px; color:var(--ink-soft);}
+  .pv-sites button:hover{border-color:var(--ink);}
+  .pv-sites button[aria-selected=true]{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+  .pv-sites button[aria-selected=true] span{color:#C9C0AC;}
+  .pv-panel{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:40px; align-items:start;}
+  .pv-spots{display:flex; flex-wrap:wrap; gap:4px 22px; margin-bottom:12px;}
+  .pv-spots button{font:inherit; font-size:15px; background:none; border:0; border-bottom:2px solid transparent; padding:9px 0; min-height:44px; color:var(--ink-soft); cursor:pointer;}
+  .pv-spots button[aria-pressed=true]{color:var(--ink); font-weight:700; border-color:var(--brass);}
+  .pv-frame{position:relative; overflow:hidden; aspect-ratio:3/2; background:var(--paper-deep); border-radius:var(--radius); touch-action:pan-y; user-select:none;}
+  .pv-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none;}
+  .pv-seam{position:absolute; top:0; bottom:0; width:3px; margin-left:-1.5px; background:var(--brass); opacity:0;}
+  .pv-now{position:absolute; left:14px; top:14px; background:var(--paper); color:var(--ink); font-weight:700; font-size:15px; line-height:1; padding:9px 12px;}
+  .pv-arrow{position:absolute; top:50%; width:44px; height:44px; margin-top:-22px; border:0; background:var(--paper); color:var(--ink); cursor:pointer; display:grid; place-items:center;}
+  .pv-arrow svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2;}
+  .pv-prev{left:0;} .pv-next{right:0;}
+  .pv-arrow:disabled{opacity:.35; cursor:default;}
+  .pv-steps{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px; margin-top:8px;}
+  .pv-steps button{font:inherit; font-size:14px; background:none; border:0; padding:0 0 8px; color:var(--ink-soft); cursor:pointer; text-align:left; border-bottom:3px solid var(--line);}
+  .pv-steps img{width:100%; aspect-ratio:3/2; object-fit:cover; margin-bottom:8px; opacity:.72;}
+  .pv-steps button[aria-current=step]{color:var(--ink); font-weight:700; border-color:var(--brass);}
+  .pv-steps button[aria-current=step] img, .pv-steps button:hover img{opacity:1;}
+  .pv-play{font:inherit; font-size:15px; margin-top:16px; min-height:44px; padding:9px 18px; background:none; border:1px solid var(--ink); border-radius:var(--radius); color:var(--ink); cursor:pointer;}
+  .pv-play:hover{background:var(--ink); color:var(--paper);}
+  .pv-info{padding-top:56px;}
+  .pv-info h3{font-size:23px; line-height:1.45; margin-bottom:14px;}
+  .pv-info p{font-size:15.5px; color:var(--ink-soft); margin:0 0 20px;}
+  .pv-info dl{margin:0; border-top:1px solid var(--line); font-size:14.5px;}
+  .pv-info dl div{display:grid; grid-template-columns:76px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--line);}
+  .pv-info dt{color:var(--ink-soft);} .pv-info dd{margin:0; font-weight:600;}
+  .pv-more{display:grid; grid-template-columns:repeat(2,1fr); gap:4px; margin-top:20px;}
+  .pv-more img{width:100%; aspect-ratio:1; object-fit:cover;}
+  .pv button:focus-visible, .pv-frame:focus-visible{outline:3px solid var(--brass); outline-offset:2px;}
 
   /* services */
   .services{background:var(--paper-deep);}
@@ -319,9 +342,14 @@
     .process-grid{grid-template-columns:1fr;}
     .process-step{border-right:none; border-bottom:1px solid var(--line);}
     .gallery-grid{grid-template-columns:repeat(2,1fr);}
-    .three .steps, .step-pair{grid-template-columns:1fr;}
-    .four .steps{grid-template-columns:repeat(2,1fr);}
-    .three .steps figure, .four .steps figure{margin-bottom:8px;}
+    .pv-sites{grid-template-columns:repeat(2,1fr); margin-bottom:20px;}
+    .pv-sites button{padding:12px;}
+    .pv-sites b{font-size:16px;}
+    .pv-panel{grid-template-columns:minmax(0,1fr); gap:28px;}
+    .pv-info{padding-top:0;}
+    .pv-frame.tall{aspect-ratio:3/4;}
+    .pv-more{grid-template-columns:repeat(4,1fr);}
+    .pv-steps button{font-size:13px;}
     .space-grid .gallery-item:nth-child(-n+4){grid-column:1/-1;}
     .case-grid{grid-template-columns:repeat(2,1fr);}
     .case-spec{grid-template-columns:1fr;}
@@ -459,131 +487,35 @@
 
 <div class="seam"><span></span></div>
 
-<section class="case-study">
+<section class="pv" id="cases">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">CASE STUDY — 문경 다솜마루</span>
-      <h2>시공 전부터 정배까지, 같은 자리에서</h2>
-      <p>벌어진 틈과 이음을 메우고, 초배로 바탕을 고른 뒤 벽지를 붙입니다. 완성되면 보이지 않는 과정을 같은 자리에서 순서대로 남겼습니다.</p>
+      <span class="eyebrow">CASE STUDY</span>
+      <h2>현장을 눌러 과정을 보세요</h2>
+      <p>밑작업부터 마감까지, 같은 자리에서 찍은 사진입니다. 단계를 누르거나 사진을 옆으로 밀면 벽이 바뀌는 과정을 볼 수 있습니다.</p>
     </div>
-    <div class="reveal">
-      <div class="step-set three">
-        <h3>거실 아트월</h3>
-        <div class="steps">
-        <figure><img src="images/mg-a1.jpg" alt="문경 다솜마루 거실 아트월, 시공 전" loading="lazy"><figcaption>시공 전</figcaption></figure>
-        <figure><img src="images/mg-a2.jpg" alt="문경 다솜마루 거실 아트월, 초배" loading="lazy"><figcaption>초배</figcaption></figure>
-        <figure><img src="images/mg-a3.jpg" alt="문경 다솜마루 거실 아트월, 정배" loading="lazy"><figcaption>정배</figcaption></figure>
+    <div class="pv-sites" role="tablist" aria-label="현장 선택"><button type="button" role="tab" id="pv-t-okgye" data-site="0" aria-selected="true" aria-controls="pv-panel"><b>옥계 이편한세상</b><span>4곳 · 사진 14장</span></button><button type="button" role="tab" id="pv-t-mungyeong" data-site="1" aria-selected="false" aria-controls="pv-panel"><b>문경 다솜마루</b><span>4곳 · 사진 12장</span></button><button type="button" role="tab" id="pv-t-gupyeong" data-site="2" aria-selected="false" aria-controls="pv-panel"><b>구평 푸르지오</b><span>1곳 · 사진 4장</span></button><button type="button" role="tab" id="pv-t-munseong" data-site="3" aria-selected="false" aria-controls="pv-panel"><b>문성 상가</b><span>1곳 · 사진 2장</span></button></div>
+    <div id="pv-panel" class="pv-panel" role="tabpanel" aria-labelledby="pv-t-okgye">
+      <div class="pv-view">
+        <div class="pv-spots" role="group" aria-label="자리 선택"></div>
+        <div class="pv-frame" tabindex="0" role="group" aria-label="시공 과정 사진. 좌우 화살표 키로 넘길 수 있습니다">
+          <img class="pv-under" src="images/p-okgye-window-4.jpg" alt="옥계 이편한세상 거실 창 방향 정배">
+          <img class="pv-top" src="images/p-okgye-window-4.jpg" alt="" aria-hidden="true">
+          <i class="pv-seam" aria-hidden="true"></i>
+          <span class="pv-now" aria-live="polite"></span>
+          <button type="button" class="pv-arrow pv-prev" aria-label="이전 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="pv-arrow pv-next" aria-label="다음 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
+        <div class="pv-steps" role="group" aria-label="단계 선택"></div>
+        <button type="button" class="pv-play" aria-pressed="false">처음부터 이어 보기</button>
       </div>
-      <div class="step-set three">
-        <h3>거실 창 방향</h3>
-        <div class="steps">
-        <figure><img src="images/mg-b1.jpg" alt="문경 다솜마루 거실 창 방향, 시공 전" loading="lazy"><figcaption>시공 전</figcaption></figure>
-        <figure><img src="images/mg-b2.jpg" alt="문경 다솜마루 거실 창 방향, 초배" loading="lazy"><figcaption>초배</figcaption></figure>
-        <figure><img src="images/mg-b3.jpg" alt="문경 다솜마루 거실 창 방향, 정배" loading="lazy"><figcaption>정배</figcaption></figure>
-        </div>
-      </div>
-      <div class="step-pair">
-      <div class="step-set four">
-        <h3>문틀 주변</h3>
-        <div class="steps">
-        <figure><img src="images/mg-c1.jpg" alt="문경 다솜마루 문틀 주변, 시공 전" loading="lazy"><figcaption>시공 전</figcaption></figure>
-        <figure><img src="images/mg-c2.jpg" alt="문경 다솜마루 문틀 주변, 퍼티 1차" loading="lazy"><figcaption>퍼티 1차</figcaption></figure>
-        <figure><img src="images/mg-c3.jpg" alt="문경 다솜마루 문틀 주변, 퍼티 2차" loading="lazy"><figcaption>퍼티 2차</figcaption></figure>
-        <figure><img src="images/mg-c4.jpg" alt="문경 다솜마루 문틀 주변, 정배" loading="lazy"><figcaption>정배</figcaption></figure>
-        </div>
-      </div>
-      <div class="step-set two">
-        <h3>아치 입구</h3>
-        <div class="steps">
-        <figure><img src="images/mg-d1.jpg" alt="문경 다솜마루 아치 입구, 시공 전" loading="lazy"><figcaption>시공 전</figcaption></figure>
-        <figure><img src="images/mg-d2.jpg" alt="문경 다솜마루 아치 입구, 정배" loading="lazy"><figcaption>정배</figcaption></figure>
-        </div>
-      </div>
-      </div>
+      <div class="pv-info"><h3></h3><p></p><dl></dl><div class="pv-more"></div></div>
     </div>
-    <div class="case-spec reveal" style="margin-top:28px;">
-      <span>바탕 작업</span>
-      <span>퍼티 1차 · 2차 · 습식 초배</span>
-      <span>사용 벽지</span>
-      <span>개나리 아트북</span>
-    </div>
+    <noscript><p>과정 사진을 보려면 자바스크립트를 켜 주세요.</p></noscript>
   </div>
 </section>
 
 <div class="seam"><span></span></div>
-
-<section class="case-study">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">CASE STUDY — 옥계 이편한세상</span>
-      <h2>몰딩도, 문선도, 걸레받이도 없이</h2>
-      <p>천장 몰딩과 문선, 걸레받이를 모두 없앤 현장입니다. 가려줄 마감재가 없어 벽지 끝선이 그대로 드러나기 때문에, 바탕과 재단이 정확해야 합니다. 사진은 도배 직후의 현장 모습입니다.</p>
-    </div>
-    <div class="case-grid reveal">
-      <div class="case-item"><img src="images/case4-1.jpg" alt="옥계 이편한세상 무문선 문틀과 벽면" loading="lazy"></div>
-      <div class="case-item"><img src="images/case4-2.jpg" alt="옥계 이편한세상 무몰딩 아웃코너" loading="lazy"></div>
-      <div class="case-item"><img src="images/case4-3.jpg" alt="옥계 이편한세상 거실 벽면" loading="lazy"></div>
-      <div class="case-item"><img src="images/case4-4.jpg" alt="옥계 이편한세상 안방 디아망 벽지" loading="lazy"></div>
-    </div>
-    <div class="case-spec reveal">
-      <span>시공 방식</span>
-      <span>무몰딩 · 무문선 · 무걸레받이</span>
-      <span>사용 벽지</span>
-      <span>신한 월가드 · 디아망(안방)</span>
-    </div>
-  </div>
-</section>
-
-<div class="seam"><span></span></div>
-
-<section class="case-study">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">CASE STUDY — 구평 푸르지오</span>
-      <h2>구축 아파트도, 벽면부터 다시 잡습니다</h2>
-      <p>오래된 아파트는 벽면 자체가 평평하지 않은 경우가 많습니다. 이 현장은 콘크리트 벽면 평탄화(퍼티) 작업부터 시작해 습식 텍스 초배로 바탕을 잡고, 신한 스케치 15130-6 벽지로 마감했습니다. 새 아파트 못지않게 매끈한 마감이 가능한 이유입니다.</p>
-    </div>
-    <div class="case-grid reveal">
-      <div class="case-item"><img src="images/case2-1.jpg" alt="벽면 퍼티 작업 중"></div>
-      <div class="case-item"><img src="images/case2-2.jpg" alt="구평 푸르지오 벽면 퍼티 그리드 작업"></div>
-      <div class="case-item"><img src="images/case2-3.jpg" alt="구평 푸르지오 습식 텍스 초배 마감"></div>
-      <div class="case-item"><img src="images/case2-4.jpg" alt="구평 푸르지오 도배 마감 완성"></div>
-    </div>
-    <div class="case-spec reveal">
-      <span>바탕 작업</span>
-      <span>벽면 평탄화(퍼티) · 습식 텍스 초배</span>
-      <span>사용 벽지</span>
-      <span>신한 스케치 15130-6</span>
-    </div>
-  </div>
-</section>
-
-<div class="seam"><span></span></div>
-
-<section class="case-study">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">CASE STUDY — 문성 상가</span>
-      <h2>상가·사무실 리모델링도 마감이 다릅니다</h2>
-      <p>문성 상가 리모델링 현장은 아치 구조와 무몰딩 라운드 코너로 마감하고, 신한 파사드 월가드로 상업 공간에 맞는 내구성 있는 마감을 완성했습니다.</p>
-    </div>
-    <div class="case-grid reveal">
-      <div class="case-item"><img src="images/case3-1.jpg" alt="문성 상가 아치 구조"></div>
-      <div class="case-item"><img src="images/case3-2.jpg" alt="문성 상가 창가 코너"></div>
-      <div class="case-item"><img src="images/case3-3.jpg" alt="문성 상가 천장 아치"></div>
-      <div class="case-item"><img src="images/case3-4.jpg" alt="문성 상가 아치 시공 전경"></div>
-      <div class="case-item"><img src="images/case3-5.jpg" alt="문성 상가 아치 코너 디테일"></div>
-      <div class="case-item"><img src="images/case3-6.jpg" alt="문성 상가 창가 마감"></div>
-    </div>
-    <div class="case-spec reveal">
-      <span>구조 시공</span>
-      <span>아치 구조 · 무몰딩 라운드 코너</span>
-      <span>마감재</span>
-      <span>신한 파사드 월가드</span>
-    </div>
-  </div>
-</section>
 
 <section class="reviews">
   <div class="wrap">
@@ -679,6 +611,79 @@
   } else {
     revealEls.forEach(el=>el.classList.add('in'));
   }
+</script>
+
+<script>
+{
+  const sites=[{"id": "okgye", "name": "옥계 이편한세상", "spots": [{"id": "window", "name": "거실 창 방향", "ratio": "3/2", "stages": [{"label": "시공 전", "file": "p-okgye-window-1.jpg", "alt": "옥계 이편한세상 거실 창 방향 시공 전"}, {"label": "퍼티", "file": "p-okgye-window-2.jpg", "alt": "옥계 이편한세상 거실 창 방향 퍼티"}, {"label": "초배", "file": "p-okgye-window-3.jpg", "alt": "옥계 이편한세상 거실 창 방향 초배"}, {"label": "정배", "file": "p-okgye-window-4.jpg", "alt": "옥계 이편한세상 거실 창 방향 정배"}]}, {"id": "wall", "name": "거실 맞은편 벽", "ratio": "3/4", "stages": [{"label": "시공 전", "file": "p-okgye-wall-1.jpg", "alt": "옥계 이편한세상 거실 맞은편 벽 시공 전"}, {"label": "퍼티", "file": "p-okgye-wall-2.jpg", "alt": "옥계 이편한세상 거실 맞은편 벽 퍼티"}, {"label": "초배", "file": "p-okgye-wall-3.jpg", "alt": "옥계 이편한세상 거실 맞은편 벽 초배"}, {"label": "정배", "file": "p-okgye-wall-4.jpg", "alt": "옥계 이편한세상 거실 맞은편 벽 정배"}]}, {"id": "corridor", "name": "복도 입구", "ratio": "3/2", "stages": [{"label": "시공 전", "file": "p-okgye-corridor-1.jpg", "alt": "옥계 이편한세상 복도 입구 시공 전"}, {"label": "퍼티", "file": "p-okgye-corridor-2.jpg", "alt": "옥계 이편한세상 복도 입구 퍼티"}, {"label": "초배", "file": "p-okgye-corridor-3.jpg", "alt": "옥계 이편한세상 복도 입구 초배"}, {"label": "정배", "file": "p-okgye-corridor-4.jpg", "alt": "옥계 이편한세상 복도 입구 정배"}]}, {"id": "kitchen", "name": "거실에서 주방 방향", "ratio": "3/2", "stages": [{"label": "퍼티", "file": "p-okgye-kitchen-1.jpg", "alt": "옥계 이편한세상 거실에서 주방 방향 퍼티"}, {"label": "정배", "file": "p-okgye-kitchen-2.jpg", "alt": "옥계 이편한세상 거실에서 주방 방향 정배"}]}], "t": "몰딩도, 문선도, 걸레받이도 없이", "p": "거실은 천장 몰딩과 문선, 걸레받이 없이 마감했습니다. 가려줄 마감재가 없어 벽지 끝선이 그대로 드러나기 때문에, 바탕과 재단이 정확해야 합니다.", "spec": [["시공 방식", "무몰딩 · 무문선 · 무걸레받이"], ["사용 벽지", "신한 월가드 W2202-2 믹스톤 크림실크 · 디아망(안방)"]], "more": [["case4-1.jpg", "무문선 문틀과 벽면"], ["case4-2.jpg", "무몰딩 아웃코너"], ["case4-3.jpg", "거실 벽면"], ["case4-4.jpg", "안방 디아망 벽지"]]}, {"id": "mungyeong", "name": "문경 다솜마루", "spots": [{"id": "artwall", "name": "거실 아트월", "ratio": "3/2", "stages": [{"label": "시공 전", "file": "p-mungyeong-artwall-1.jpg", "alt": "문경 다솜마루 거실 아트월 시공 전"}, {"label": "초배", "file": "p-mungyeong-artwall-2.jpg", "alt": "문경 다솜마루 거실 아트월 초배"}, {"label": "정배", "file": "p-mungyeong-artwall-3.jpg", "alt": "문경 다솜마루 거실 아트월 정배"}]}, {"id": "window", "name": "거실 창 방향", "ratio": "3/2", "stages": [{"label": "시공 전", "file": "p-mungyeong-window-1.jpg", "alt": "문경 다솜마루 거실 창 방향 시공 전"}, {"label": "초배", "file": "p-mungyeong-window-2.jpg", "alt": "문경 다솜마루 거실 창 방향 초배"}, {"label": "정배", "file": "p-mungyeong-window-3.jpg", "alt": "문경 다솜마루 거실 창 방향 정배"}]}, {"id": "door", "name": "문틀 주변", "ratio": "3/4", "stages": [{"label": "시공 전", "file": "p-mungyeong-door-1.jpg", "alt": "문경 다솜마루 문틀 주변 시공 전"}, {"label": "퍼티 1차", "file": "p-mungyeong-door-2.jpg", "alt": "문경 다솜마루 문틀 주변 퍼티 1차"}, {"label": "퍼티 2차", "file": "p-mungyeong-door-3.jpg", "alt": "문경 다솜마루 문틀 주변 퍼티 2차"}, {"label": "정배", "file": "p-mungyeong-door-4.jpg", "alt": "문경 다솜마루 문틀 주변 정배"}]}, {"id": "arch", "name": "아치 입구", "ratio": "3/4", "stages": [{"label": "시공 전", "file": "p-mungyeong-arch-1.jpg", "alt": "문경 다솜마루 아치 입구 시공 전"}, {"label": "정배", "file": "p-mungyeong-arch-2.jpg", "alt": "문경 다솜마루 아치 입구 정배"}]}], "t": "벌어진 틈부터 메우고 시작합니다", "p": "벌어진 틈과 이음을 퍼티로 두 번 메우고, 초배로 바탕을 고른 뒤 벽지를 붙였습니다.", "spec": [["바탕 작업", "퍼티 1차 · 2차 · 습식 초배"], ["사용 벽지", "개나리 아트북"]], "more": []}, {"id": "gupyeong", "name": "구평 푸르지오", "spots": [{"id": "room", "name": "방 모서리", "ratio": "3/4", "stages": [{"label": "퍼티 1차", "file": "p-gupyeong-room-1.jpg", "alt": "구평 푸르지오 방 모서리 퍼티 1차"}, {"label": "퍼티 2차", "file": "p-gupyeong-room-2.jpg", "alt": "구평 푸르지오 방 모서리 퍼티 2차"}, {"label": "초배", "file": "p-gupyeong-room-3.jpg", "alt": "구평 푸르지오 방 모서리 초배"}, {"label": "정배", "file": "p-gupyeong-room-4.jpg", "alt": "구평 푸르지오 방 모서리 정배"}]}], "t": "구축 아파트도, 벽면부터 다시 잡습니다", "p": "오래된 아파트는 벽면 자체가 평평하지 않은 경우가 많습니다. 콘크리트 벽면을 퍼티로 평탄하게 잡고, 습식 텍스 초배 후 벽지로 마감했습니다.", "spec": [["바탕 작업", "벽면 평탄화(퍼티) · 습식 텍스 초배"], ["사용 벽지", "신한 스케치 15130-6"]], "more": []}, {"id": "munseong", "name": "문성 상가", "spots": [{"id": "arch", "name": "아치 벽", "ratio": "3/2", "stages": [{"label": "퍼티", "file": "p-munseong-arch-1.jpg", "alt": "문성 상가 아치 벽 퍼티"}, {"label": "마감", "file": "p-munseong-arch-2.jpg", "alt": "문성 상가 아치 벽 마감"}]}], "t": "상가·사무실 리모델링도 마감이 다릅니다", "p": "아치 구조와 무몰딩 라운드 코너로 마감하고, 신한 파사드 월가드로 상업 공간에 맞는 내구성 있는 마감을 완성했습니다.", "spec": [["구조 시공", "아치 구조 · 무몰딩 라운드 코너"], ["마감재", "신한 파사드 월가드"]], "more": [["case3-1.jpg", "아치 구조"], ["case3-2.jpg", "창가 코너"], ["case3-3.jpg", "천장 아치"], ["case3-4.jpg", "아치 전경"]]}];
+  const $=q=>document.querySelector('.pv '+q), panel=$('.pv-panel'), frame=$('.pv-frame'), under=$('.pv-under'), top=$('.pv-top'), seam=$('.pv-seam');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  let si=0, pi=0, k=0, run=0, timer=0;
+  const src=f=>'images/'+f, stages=()=>sites[si].spots[pi].stages;
+  const el=(t,o={},...c)=>{const n=Object.assign(document.createElement(t),o); n.append(...c); return n;};
+  function stop(){clearTimeout(timer); timer=0; const b=$('.pv-play'); b.setAttribute('aria-pressed','false'); b.textContent='처음부터 이어 보기';}
+  function marks(){
+    const st=stages();
+    $('.pv-now').textContent=st[k].label;
+    $('.pv-prev').disabled=k===0; $('.pv-next').disabled=k===st.length-1;
+    [...$('.pv-steps').children].forEach((b,i)=>i===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  }
+  function show(n,wipe=true){
+    const st=stages(); n=Math.max(0,Math.min(st.length-1,n));
+    const fwd=n>=k, id=++run; k=n; marks();
+    top.src=under.src; top.style.clipPath='none';
+    const next=new Image(); next.src=src(st[k].file);
+    (next.decode?next.decode():Promise.resolve()).catch(()=>{}).then(()=>{
+      if(id!==run) return;
+      under.src=next.src; under.alt=st[k].alt;
+      const t0=performance.now(), D=650;
+      const end=()=>{top.style.clipPath='inset(0 100% 0 0)'; seam.style.opacity=0;};
+      if(!wipe||calm.matches) return end();
+      const step=t=>{
+        if(id!==run) return;
+        const u=Math.min(1,Math.max(0,(t-t0)/D)), v=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, x=(fwd?v:1-v)*100;
+        top.style.clipPath=fwd?`inset(0 0 0 ${x}%)`:`inset(0 ${100-x}% 0 0)`;
+        seam.style.left=x+'%'; seam.style.opacity=1;
+        u<1?requestAnimationFrame(step):end();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  function spot(i,at){
+    pi=i; const s=sites[si].spots[i];
+    [...$('.pv-spots').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    $('.pv-steps').replaceChildren(...s.stages.map((x,j)=>el('button',{type:'button',onclick(){stop();show(j);}},el('img',{src:src(x.file),alt:'',loading:'lazy'}),x.label)));
+    frame.classList.toggle('tall',s.ratio==='3/4');
+    k=0; show(at??0,false);
+  }
+  function site(i){
+    si=i; const s=sites[i]; stop();
+    document.querySelectorAll('.pv-sites button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i); b.tabIndex=j===i?0:-1;});
+    panel.setAttribute('aria-labelledby','pv-t-'+s.id);
+    $('.pv-spots').replaceChildren(...s.spots.map((p,j)=>el('button',{type:'button',textContent:p.name,onclick(){stop();spot(j);}})));
+    $('.pv-info h3').textContent=s.t; $('.pv-info p').textContent=s.p;
+    $('.pv-info dl').replaceChildren(...s.spec.map(([a,b])=>el('div',{},el('dt',{textContent:a}),el('dd',{textContent:b}))));
+    $('.pv-more').replaceChildren(...s.more.map(([f,a])=>el('img',{src:src(f),alt:s.name+' '+a,title:a,loading:'lazy'})));
+    spot(0);
+  }
+  document.querySelectorAll('.pv-sites button').forEach((b,i,all)=>{
+    b.onclick=()=>site(i);
+    b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){e.preventDefault(); const j=(i+d+all.length)%all.length; site(j); all[j].focus();}};
+  });
+  $('.pv-prev').onclick=()=>{stop();show(k-1);}; $('.pv-next').onclick=()=>{stop();show(k+1);};
+  frame.onkeydown=e=>{if(e.target!==frame)return; const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){e.preventDefault();stop();show(k+d);}};
+  let x0=null; frame.onpointerdown=e=>{x0=e.target.closest('button')?null:e.clientX;};
+  frame.onpointerup=e=>{if(x0===null)return; const d=e.clientX-x0; x0=null; if(Math.abs(d)>40){stop();show(k+(d<0?1:-1));}};
+  frame.onpointercancel=()=>{x0=null;};
+  $('.pv-play').onclick=e=>{
+    if(timer){stop();return;}
+    e.target.setAttribute('aria-pressed','true'); e.target.textContent='멈추기';
+    show(0,k!==0);
+    const go=()=>{ if(k<stages().length-1){show(k+1); timer=setTimeout(go,1900);} else stop(); };
+    timer=setTimeout(go,1700);
+  };
+  site(0);
+}
 </script>
 
 </body>
